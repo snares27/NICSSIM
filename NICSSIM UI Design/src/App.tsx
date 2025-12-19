@@ -9,10 +9,11 @@ import { StartHere } from "./components/StartHere";
 import { ActiveDeployments } from "./components/ActiveDeployments";
 import { LiveMonitoring } from "./components/LiveMonitoring";
 import { AnalyticsReports } from "./components/AnalyticsReports";
+import { AgentDashboard } from "./components/AgentDashboard";
 import { Toaster } from "./components/ui/sonner";
 import { DeployedSimulation, SimulationConfig, AgentResults } from "./types/simulation";
 
-type ViewType = "start-here" | "dashboard" | "wizard" | "deployment-detail" | "file-change-detail" | "simulator" | "deployments" | "monitoring" | "analytics";
+type ViewType = "start-here" | "dashboard" | "wizard" | "deployment-detail" | "file-change-detail" | "simulator" | "deployments" | "monitoring" | "analytics" | "agents";
 
 interface FileChange {
   file: string;
@@ -194,10 +195,12 @@ export default function App() {
               onViewDeployment={handleViewDeployment}
             />
           ) : currentView === "analytics" ? (
-            <AnalyticsReports 
+            <AnalyticsReports
               deployedSimulations={deployedSimulations}
               onViewDeployment={handleViewDeployment}
             />
+          ) : currentView === "agents" ? (
+            <AgentDashboard />
           ) : null}
         </div>
       )}

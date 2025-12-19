@@ -1,9 +1,9 @@
-import { Activity, LayoutDashboard, User, Atom, Radio, BarChart3, Database, LogOut, Sun, Moon } from "lucide-react";
+import { Activity, LayoutDashboard, User, Atom, Radio, BarChart3, Database, LogOut, Sun, Moon, Brain } from "lucide-react";
 import { cn } from "./ui/utils";
 
 interface TopNavProps {
-  currentView: "dashboard" | "wizard" | "simulator" | "deployment-detail" | "file-change-detail" | "deployments" | "monitoring" | "analytics";
-  onNavigate: (view: "dashboard" | "wizard" | "simulator" | "deployments" | "monitoring" | "analytics") => void;
+  currentView: "dashboard" | "wizard" | "simulator" | "deployment-detail" | "file-change-detail" | "deployments" | "monitoring" | "analytics" | "agents";
+  onNavigate: (view: "dashboard" | "wizard" | "simulator" | "deployments" | "monitoring" | "analytics" | "agents") => void;
   currentUser: string | null;
   onLogout: () => void;
   theme: "light" | "dark";
@@ -13,6 +13,7 @@ interface TopNavProps {
 export function TopNav({ currentView, onNavigate, currentUser, onLogout, theme, onToggleTheme }: TopNavProps) {
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "agents", label: "AI Agents", icon: Brain },
     { id: "simulator", label: "Visual Simulation", icon: Atom },
     { id: "deployments", label: "Active Deployments", icon: Database },
     { id: "monitoring", label: "Live Monitoring", icon: Radio },
